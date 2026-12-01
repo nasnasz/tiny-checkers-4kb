@@ -265,9 +265,9 @@ def R(b,w,k,s,q,rp):
  t=0
  pr=0
  for d in range(1,17):
-  if t>=8000:break
+  if t>=10000:break
   ND=0
-  LM=4000 if 8000-t>4000 else 8000-t
+  LM=5000 if 10000-t>5000 else 10000-t
   AB=False
   al=-Z-1
   try:
