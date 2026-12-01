@@ -257,6 +257,7 @@ def F(b,w,k,s,q,a,e,d,p):
 def R(b,w,k,s,q,rp):
  global ND,LM,AB,RP
  RP=rp
+ if len(TT)>200000:TT.clear()
  o,_=H(b,w,k,s,True)
  if len(o)==1:return o[0][0],o[0][1],0
  O=[(c,p,0)for c,p in o]
@@ -265,9 +266,9 @@ def R(b,w,k,s,q,rp):
  t=0
  pr=0
  for d in range(1,17):
-  if t>=10000:break
+  if t>=12000:break
   ND=0
-  LM=5000 if 10000-t>5000 else 10000-t
+  LM=6000 if 12000-t>6000 else 12000-t
   AB=False
   al=-Z-1
   try:
@@ -312,6 +313,7 @@ def P(p,y):
  except Exception as e:sys.exit(str(e))
 while 1:
  g=P("/game",{})
+ TT.clear()
  if g["status"]=="done":
   print("done",file=sys.stderr)
   break
