@@ -3,7 +3,7 @@ import urllib.request as u
 A=0xFEFEFEFEFEFEFEFE
 B=0x7F7F7F7F7F7F7F7F
 U=0xAA00000000000000
-V=0x55
+W=0x55
 Z=100000
 f9=0xFFFFFFFFFFFFFFFF
 F='abcdefgh'
@@ -24,9 +24,9 @@ for q in range(64):
  r,f=q>>3,q&7
  M[q]=[2,3,6,10,15,21,28,0][r]+(3 if 2<=f<=5 and 1<=r<=6 else 0)-(2 if f in(0,7) else 0)+(4 if r==0 else 0)
  K[q]=4*(min(f,7-f)+min(r,7-r))-8
-P=[[[sum((M if j<2 else K)[q if j%2==0 else 63-q]for z in range(8)if x>>z&1 for q in[y*8+z])for x in range(256)]for y in range(8)]for j in range(4)]
+T9=[[[sum((M if j<2 else K)[q if j%2==0 else 63-q]for z in range(8)if x>>z&1 for q in[y*8+z])for x in range(256)]for y in range(8)]for j in range(4)]
 def Y(m,k):
- t=P[k]
+ t=T9[k]
  return t[0][m&255]+t[1][m>>8&255]+t[2][m>>16&255]+t[3][m>>24&255]+t[4][m>>32&255]+t[5][m>>40&255]+t[6][m>>48&255]+t[7][m>>56&255]
 def C(b,w,k,s):
  u=b if s==0 else w
@@ -75,7 +75,7 @@ def H(b,w,k,s,R=None):
  u=b if s==0 else w
  t=w if s==0 else b
  o=b|w
- e=U if s==0 else V
+ e=U if s==0 else W
  z=[]
  L=[] if R is not None else None
  m=u&~k
