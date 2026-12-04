@@ -15,3 +15,12 @@ mobility evaluation — all deterministic on fixed node budgets, stdlib
 only, no model calls.
 
 License: MIT (see LICENSE).
+
+## Local grade
+
+Graded locally with the kit's `grade-local` (process driver, practice
+trials). The packed entry scored Elo 1166 in a single trial, and its
+replay reproduced the live run byte for byte, so the entry is
+deterministic. The unpacked source averaged Elo 1140 over three trials
+(90% CI 1027–1252). Against the house ladder it wins against depth-6
+and loses against depth-8.
